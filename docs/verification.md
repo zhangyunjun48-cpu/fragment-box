@@ -20,6 +20,6 @@
 
 ## 视频验收
 
-三分钟演示为真实应用操作，包含全新隐私会话中的身份与引导、落款识别、上传与准备度0/1→1/1、真实DeepSeek、真正的ZIP覆盖恢复和公开仓库。配音采用本机Microsoft Huihui中文系统语音合成，附中文字幕。
+三分钟演示为真实应用操作，包含全新隐私会话中的身份与引导、落款识别、上传与准备度0/1→1/1、真实DeepSeek、真正的ZIP覆盖恢复和公开仓库。当前提供无配音、无旁白字幕的画面，由参赛者自行配音；公开分镜脚本与旧字幕附件已撤下。
 
-ffprobe实测180.021秒、1920×1080、30fps、H.264视频和AAC音频；完整解码无错误。关键画面逐帧检查通过，密钥输入不入镜。视频与字幕见[v1.0.0 Release](https://github.com/zhangyunjun48-cpu/fragment-box/releases/tag/v1.0.0)。
+画面为约180秒、1920×1080、30fps、H.264，无音轨和旁白字幕，完整解码检查通过。关键画面已检查，密钥输入不入镜。视频见[v1.0.0 Release](https://github.com/zhangyunjun48-cpu/fragment-box/releases/tag/v1.0.0)。
