@@ -4,7 +4,7 @@
 
 **[开发文档与过程记录](docs/development.md)** · **[AI 使用声明](docs/ai-usage.md)** · **[验证记录](docs/verification.md)** · **[线上入口（需授权）](https://sduclass11.cn/fragment-box/)**
 
-**三分钟演示视频：录制完成后在此回填公开 Release 链接。** [分镜与旁白](docs/demo-script.md)
+**[观看三分钟演示（1080p MP4）](https://github.com/zhangyunjun48-cpu/fragment-box/releases/download/v1.0.0/fragment-box-demo.mp4)** · **[视频与字幕下载](https://github.com/zhangyunjun48-cpu/fragment-box/releases/tag/v1.0.0)** · [分镜与旁白](docs/demo-script.md)
 
 ![今日行动：仿真演示空间](docs/screenshots/home.png)
 
