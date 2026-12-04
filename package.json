@@ -1,0 +1,50 @@
+{
+  "name": "fragment-box",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "碎片匣：校园通知、行动与材料工作台",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"tsx watch server/index.ts\" \"vite --host 127.0.0.1\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.server.json",
+    "start": "node dist-server/server/index.js",
+    "test": "tsx --test test/*.test.ts",
+    "test:browser": "node scripts/browser-test.mjs",
+    "test:freeze": "node scripts/freeze-browser-test.mjs",
+    "test:experience": "node scripts/experience-browser-test.mjs",
+    "test:inbox": "node scripts/inbox-browser-test.mjs",
+    "test:third-round": "node scripts/third-round-browser-test.mjs",
+    "test:submission": "node scripts/submission-browser-test.mjs",
+    "test:sources": "tsx scripts/check-sources.ts"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0",
+    "express": "5.3.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.577.0",
+    "multer": "2.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "^7.13.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "concurrently": "^9.2.1",
+    "ical.js": "2.2.1",
+    "playwright": "1.65.1",
+    "prettier": "3.10.1",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "8.3.8"
+  }
+}

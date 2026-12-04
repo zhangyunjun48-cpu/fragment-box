@@ -1,0 +1,12 @@
+node_modules
+.git
+.env
+.env.*
+.qa
+.taste-skill
+dist
+dist-server
+docs/screenshots
+*.zip
+*.sqlite*
+*.db*

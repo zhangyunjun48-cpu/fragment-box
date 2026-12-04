@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-server
+.qa
+.taste-skill
+package-lock.json
+*.png
