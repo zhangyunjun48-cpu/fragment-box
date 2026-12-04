@@ -15,8 +15,90 @@ import { statistics } from '../shared/statistics.js';
 import { statisticsScope } from '../shared/statistics-scope.js';
 import { getAudienceProfile } from '../server/audience.js';
 import type { Extraction } from '../shared/types.js';
+import { enhance } from '../server/ai.js';
 
 const cleanups = new Map<string, () => void | Promise<void>>();
+test('真实模型兼容：可空条件和推定年份数值规范化，依据仍须逐字验证', async (t) => {
+  const db = new Store(root(t));
+  cleanups.set(db.directory, () => db.close());
+  const notice = saveNotice(db, {
+    title: 'AI兼容仿真',
+    content: '面向本科生。请于12月10日23:59前提交报名表。',
+  });
+  t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify({
+              summary: '请于12月10日前提交报名表。',
+              tags: [],
+              candidates: [
+                {
+                  kind: 'audience',
+                  value: '本科生',
+                  date: null,
+                  time: null,
+                  evidence: '面向本科生',
+                  inferredYear: null,
+                  condition: null,
+                },
+                {
+                  kind: 'submission',
+                  value: '12月10日23:59',
+                  date: '2026-12-10',
+                  time: '23:59',
+                  evidence: '12月10日23:59前提交报名表',
+                  inferredYear: 2026,
+                  condition: null,
+                },
+              ],
+            }),
+          },
+        },
+      ],
+    }),
+  );
+  await enhance(db, notice, 'test-key');
+  const result = db.all<Extraction>('extractions').filter((c) => c.origin === 'ai');
+  assert.equal(result.length, 1); // The already present audience value is deduplicated.
+  assert.equal(result[0].condition, '');
+  assert.equal(result.find((c) => c.date)?.inferredYear, true);
+  assert.equal(db.all('tasks').length, 0);
+});
+test('AI 推定年份数字与日期不一致时拒绝整次结果，不静默改日期', async (t) => {
+  const db = new Store(root(t));
+  cleanups.set(db.directory, () => db.close());
+  const notice = saveNotice(db, { title: 'AI年份校验', content: '12月10日提交报名表。' }),
+    before = db.dump();
+  t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify({
+              summary: '摘要',
+              tags: [],
+              candidates: [
+                {
+                  kind: 'submission',
+                  value: '12月10日',
+                  date: '2026-12-10',
+                  time: null,
+                  evidence: '12月10日',
+                  inferredYear: 2030,
+                  condition: null,
+                },
+              ],
+            }),
+          },
+        },
+      ],
+    }),
+  );
+  await assert.rejects(() => enhance(db, notice, 'test-key'), /格式不符合/);
+  assert.deepEqual(db.dump(), before);
+});
 function root(t: test.TestContext) {
   const path = mkdtempSync(join(tmpdir(), 'fragment-submission-'));
   t.after(async () => {
