@@ -4,7 +4,7 @@
 
 **[开发文档与过程记录](docs/development.md)** · **[AI 使用声明](docs/ai-usage.md)** · **[验证记录](docs/verification.md)** · **[线上入口（需授权）](https://sduclass11.cn/fragment-box/)**
 
-**[三分钟演示画面（1080p，无配音／无字幕）](https://github.com/zhangyunjun48-cpu/fragment-box/releases/download/v1.0.0/fragment-box-demo.mp4)** · **[视频下载](https://github.com/zhangyunjun48-cpu/fragment-box/releases/tag/v1.0.0)**
+**[观看三分钟演示（1080p，真人配音／中文字幕）](https://github.com/zhangyunjun48-cpu/fragment-box/releases/download/v1.0.0/fragment-box-demo.mp4)** · **[视频与字幕下载](https://github.com/zhangyunjun48-cpu/fragment-box/releases/tag/v1.0.0)**
 
 ![今日行动：仿真演示空间](docs/screenshots/home.png)
 
@@ -83,7 +83,7 @@ npm run test:submission
 
 自有源码采用 [MIT](LICENSE)。版本与许可证见 [第三方资源说明](docs/third-party.md)，第三方包保留发行许可。Lucide 为 ISC，TypeScript 和 Playwright 为 Apache-2.0，JSZip 按 MIT 选项使用，测试依赖 ical.js 为 MPL-2.0。
 
-Logo 和视觉参考由参赛者提供，素材保留原权利人权利；系统字体不打包。原站通知归原权利人，仓库提供仿真样例及来源配置。当前提供无配音、无旁白字幕的实际操作画面，配音由参赛者自行录制。
+Logo 和视觉参考由参赛者提供，素材保留原权利人权利；系统字体不打包。原站通知归原权利人，仓库提供仿真样例及来源配置。演示视频由参赛者真人配音，中文字幕按实际录音配时。
 
 ## 七、AI 工具使用声明
 
